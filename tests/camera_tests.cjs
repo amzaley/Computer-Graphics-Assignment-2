@@ -1,0 +1,22 @@
+// Exercise the starter camera without a browser.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const glMatrix = require("../webgl/gl-matrix-min.js");
+const source = fs.readFileSync(path.join(__dirname, "../webgl/camera.js"), "utf8");
+const Camera = vm.runInNewContext(source + "\nCamera", {glMatrix});
+const camera = new Camera([0,0,0]);
+const close = (a,b) => Math.abs(a-b)<1e-5;
+const {vec3} = glMatrix;
+assert.ok(close(camera.forward[2],1));
+camera.move([2,3,4]);
+assert.deepEqual(Array.from(camera.position),[2,3,4]);
+camera.rotate(Math.PI/2,0,1);
+assert.ok(close(camera.forward[0],1));
+camera.rotate(0,.4,1);
+assert.ok(camera.forward[1]<0);
+for (const v of [camera.forward,camera.right,camera.up]) assert.ok(close(vec3.length(v),1));
+assert.ok(close(vec3.dot(camera.forward,camera.right),0));
+assert.ok(close(vec3.dot(camera.forward,camera.up),0));
+console.log("Camera tests passed");

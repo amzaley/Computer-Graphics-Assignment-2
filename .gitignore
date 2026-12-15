@@ -1,0 +1,21 @@
+build*/
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.lib
+__pycache__/
+fft-results/
+
+# Local verification outputs
+/manual-tests/
+/scene-comparison/
+/All-Scenes-Comparison.zip
+/Final-source.zip
+
+# Editor settings
+/.vscode/
+
+# Python cache
+*.pyc

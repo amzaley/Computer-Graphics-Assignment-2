@@ -1,0 +1,11 @@
+Baseline size: 1024
+Square size (world units): 0.25
+Threshold relative to strongest AC: 0.05
+Largest significant bins (x,y): 76, 76
+Practical Nyquist lower bound (samples per 2-unit axis): 152
+Selected samples per axis: 256
+Selected rays: 65536
+Reconstruction MAE: 0.00775146
+Reconstruction RMSE: 0.0349147
+Shared-bin relative magnitude error: 0.0101587
+Reconstruction: periodic bilinear interpolation

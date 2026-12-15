@@ -1,0 +1,5 @@
+tests/fixtures/* -text -whitespace
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.frag text eol=lf
+*.vert text eol=lf
